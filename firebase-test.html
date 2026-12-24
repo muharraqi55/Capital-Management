@@ -1999,31 +1999,71 @@ html[dir="ltr"] .confirm-reset-details li::before{
 
 </head>
 <body><style>
-#cmGate[hidden],#cmGate [hidden],#saveIndicator{display:none!important}
-html.locked body>*:not(#cmGate){display:none!important}
-#cmGate{position:fixed;inset:0;z-index:2147483647;background:#091423;color:white;overflow:auto;padding:8vh 16px;font:16px/1.7 system-ui}
-#cmGate form{max-width:390px;margin:auto;padding:24px;background:#142538;border:1px solid #365369;border-radius:20px}
-#cmGate input,#cmGate button,#cmBar button{background:#203952;color:white;border:1px solid #466178;border-radius:10px;padding:9px;font:inherit;cursor:pointer}
-#cmGate input,#cmGate button{width:100%;margin:5px 0;box-sizing:border-box}
-#cmGate button[type=submit]{background:#efc678;color:#102035;font-weight:bold}
-#cmBar{background:#112438;color:white;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;padding:6px;font:14px system-ui}
-#cmStatus,#cmMsg{color:#ffda91}
+html.locked body>*:not(#cmGate),#cmGate[hidden],#cmGate [hidden],#cmPanel [hidden],#saveIndicator{display:none!important}
+#cmGate{position:fixed;inset:0;overflow:auto;z-index:2147483647;background:radial-gradient(ellipse at 80% 20%,#12443f,transparent 52%),#07141f;display:grid;padding:24px;color:#edf8f7;line-height:1.7}
+#cmWrap{margin:auto;width:min(900px,100%);display:grid;grid-template-columns:1fr 1fr;border:1px solid #ffffff21;border-radius:28px;background:#101f2d;box-shadow:0 30px 100px #0005;overflow:hidden;direction:rtl}
+#cmArt{position:relative;overflow:hidden;background:linear-gradient(145deg,#135950,#0c2933);padding:48px 36px;isolation:isolate}
+#cmArt svg{position:absolute;bottom:0;inset-inline-start:0;width:100%;z-index:-1}
+#cmArt strong{font:600 12px system-ui;letter-spacing:3px;color:#94f4d5}
+#cmArt h2{font-size:32px;margin:24px 0 8px;color:white}
+#cmArt p{color:#c3e3df;font-size:16px}
+#cmForm{padding:38px;align-self:center}
+#cmForm h2,#cmPanel h2{font-size:24px;color:inherit;margin:0 0 16px}
+#cmForm label{display:block;margin:14px 0;font-size:14px}
+#cmForm input,#cmPanel input{width:100%;background:#091824;color:white;border:1px solid #395060;border-radius:12px;padding:13px;margin-top:6px;font:16px system-ui;box-sizing:border-box}
+#cmForm input:focus,#cmPanel input:focus{outline:2px solid #61e1bf}
+#cmForm button,#cmPanel button,#cmAccount{cursor:pointer;font:inherit;border:none;border-radius:11px;padding:10px 14px;background:transparent;color:#75e5c6}
+#cmForm button:hover,#cmPanel button:hover{background:#ffffff12}
+#cmForm button[type=submit],#cmReload{background:#69e2bf!important;color:#062c2b!important;font-weight:bold;width:100%;padding:13px;margin:14px 0 8px}
+#cmForm button[type=submit]:hover{filter:brightness(1.08)}
+#cmForm #cmForgot{padding:0;font-size:13px}
+#cmJoin{display:block;margin:auto}
+#cmMsg,#cmErr{color:#ffcc96;font-size:14px;overflow-wrap:anywhere}
+#cmForm #cmLang{float:inline-end;font:13px system-ui;border:1px solid #395060;padding:6px 10px}
+#cmPanel{margin:auto;color:#edf8f7;background:#102332;border:1px solid #365261;border-radius:22px;padding:24px;width:min(380px,92vw);line-height:1.7;box-shadow:0 18px 72px #0007}
+#cmPanel::backdrop{background:#020d18aa;backdrop-filter:blur(4px)}
+#cmPanel button{display:block;width:100%;text-align:start;color:#e2f3fa}
+#cmPanel #cmClose{float:inline-end;width:auto;padding:3px 12px;font:22px system-ui}
+#cmUser{display:block;overflow-wrap:anywhere;color:#9bbac9;margin-bottom:16px}
+#cmPanel #cmErase,#cmPanel #cmConfirm{color:#ff9797;border-top:1px solid #ffffff18;margin-top:10px}
+#cmPanel #cmConfirm{background:#922f40;color:white;text-align:center}
+#cmAccount{display:flex;align-items:center;gap:8px;background:var(--panel2);color:var(--accent);border:1px solid var(--line);font-size:13px;padding:4px 10px;max-width:100%}
+#cmAvatar{display:grid;place-items:center;border-radius:50%;width:29px;height:29px;color:#052c28;background:#79dfc2;font:bold 15px system-ui;flex:none}
+#cmStatus{font-size:12px;overflow-wrap:anywhere}
+#cmBox{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+@media(max-width:720px){#cmGate{padding:14px}#cmWrap{grid-template-columns:1fr;max-width:430px}#cmArt{padding:20px 24px}#cmArt h2{font-size:23px;margin:4px 0}#cmArt p{display:none}#cmArt svg{width:40%;opacity:.45;left:0;right:auto}#cmForm{padding:24px}#cmBox{justify-content:space-between;width:100%}}
+@media print{#cmAccount,#cmPanel{display:none!important}}
 </style>
-<section id="cmGate"><form id="cmForm">
-<strong style="color:#efc678">CAPITAL MANAGER</strong>
-<h2>إدارة رأس المال</h2>
-<label>البريد الإلكتروني · Email<input id="cmMail" dir="ltr" type="email" required autocomplete="username"></label>
-<label>كلمة المرور · Password<input id="cmPass" dir="ltr" type="password" required autocomplete="current-password"></label>
-<button type="submit">دخول · Sign in</button>
-<button type="button" id="cmJoin">حساب جديد · Register</button>
-<button type="button" id="cmForgot">نسيت كلمة المرور · Reset password</button>
-<p id="cmMsg" role="status">جارٍ الاتصال بـ Firebase…</p>
-<button type="button" id="cmVerify" hidden>إعادة إرسال رابط التحقق · Resend</button>
-<button type="button" id="cmReload" hidden>تحديث · Reload</button>
-<button type="button" id="cmExit" hidden>خروج · Sign out</button>
-</form></section>
-<div id="cmBar"><span id="cmUser"></span><span id="cmStatus" role="status"></span>
-<button id="cmRetry">مزامنة · Sync</button><button id="cmPassword">تغيير كلمة المرور · Reset password</button><button id="cmOut">خروج · Sign out</button></div>
+<section id="cmGate"><div id="cmWrap">
+<div id="cmArt"><strong>CAPITAL MANAGER</strong><h2 data-cm="إدارة رأس المال|Capital Manager"></h2><p data-cm="تابع دخلك ومصروفاتك ومدخراتك من أي جهاز.|Track income, spending and savings across devices."></p>
+<svg viewBox="0 0 440 270" aria-hidden="true"><defs><linearGradient id="mint" x2="0" y2="1"><stop stop-color="#6ef4cb" stop-opacity=".42"/><stop offset="1" stop-color="#6ef4cb" stop-opacity="0"/></linearGradient></defs>
+<g stroke="#b9ffe5" opacity=".1"><path d="M0 70H440M0 130H440M0 190H440M0 250H440M70 40V270M170 40V270M270 40V270M370 40V270"/></g>
+<path fill="url(#mint)" d="M0 210Q55 210 111 155T220 139T330 95L392 40V270H0Z"/>
+<path stroke="#74ebc4" stroke-width="4" fill="none" d="M0 210Q55 210 111 155T220 139T330 95L392 40"/><circle cx="392" cy="40" r="18" fill="#ffd88533"/><circle cx="392" cy="40" r="8" fill="#ffd885"/></svg></div>
+<form id="cmForm"><button type="button" id="cmLang" data-cm="EN|عربي"></button><h2 id="cmTitle" data-cm="تسجيل الدخول|Sign in"></h2>
+<div id="cmFields">
+<label><span data-cm="البريد الإلكتروني|Email"></span><input id="cmMail" dir="ltr" type="email" placeholder="name@example.com" autocomplete="username" required></label>
+<label><span data-cm="كلمة المرور|Password"></span><input id="cmPass" dir="ltr" type="password" placeholder="••••••••" autocomplete="current-password" required></label>
+<button type="button" id="cmForgot" data-cm="نسيت كلمة المرور؟|Forgot password?"></button>
+<button type="submit" id="cmEnter" data-cm="تسجيل الدخول|Sign in"></button>
+<button type="button" id="cmJoin" data-cm="إنشاء حساب جديد|Create an account"></button></div>
+<p id="cmMsg" role="status">…</p>
+<button type="button" id="cmVerify" hidden data-cm="إعادة إرسال رابط التحقق|Resend verification"></button>
+<button type="button" id="cmReload" hidden data-cm="تحديث|Reload"></button>
+<button type="button" id="cmExit" hidden data-cm="تسجيل الخروج|Sign out"></button>
+</form></div></section>
+<dialog id="cmPanel" aria-labelledby="cmHeading">
+<button id="cmClose" aria-label="Close">×</button><h2 id="cmHeading" data-cm="حسابي|My account"></h2><bdi id="cmUser"></bdi>
+<div id="cmMenu">
+<button id="cmRetry" data-cm="↻　مزامنة الآن|↻　Sync now"></button>
+<button id="cmPassword" data-cm="✉　إرسال رابط تغيير كلمة المرور|✉　Send password reset link"></button>
+<button id="cmOut" data-cm="↪　تسجيل الخروج|↪　Sign out"></button>
+<button id="cmErase" data-cm="حذف حسابي وبياناتي|Delete my account and data"></button></div>
+<form id="cmDanger" hidden>
+<p data-cm="سيُحذف حسابك وبياناته المالية السحابية نهائيًا. صدّر نسخة أولًا إذا أردت الاحتفاظ بها. تبقى الملفات التي سبق تنزيلها على أجهزتك.|This permanently deletes your account and cloud data. Export a copy first. Downloaded files remain on your devices."></p>
+<label><span data-cm="أدخل كلمة المرور للتأكيد|Confirm your password"></span><input id="cmSecret" type="password" dir="ltr" autocomplete="current-password" required></label>
+<button id="cmConfirm" data-cm="تأكيد الحذف النهائي|Permanently delete"></button><button type="button" id="cmCancel" data-cm="إلغاء|Cancel"></button></form><p id="cmErr" role="alert"></p></dialog>
+
 
 
 <!-- ═══════════════════════════════════════════════════════════════════════
@@ -2055,7 +2095,7 @@ html.locked body>*:not(#cmGate){display:none!important}
 </div>
 
 <header>
-  <h1><span>💰</span> <span id="appTitle">نظام إدارة رأس المال</span></h1>
+ <div id="cmBox"><h1><span>💰</span> <span id="appTitle">نظام إدارة رأس المال</span></h1><button id="cmAccount" aria-haspopup="dialog"><span id="cmAvatar"></span><span data-cm="حسابي|Account"></span><span id="cmStatus" role="status"></span>⌄</button></div>
   <div class="toolbar">
     <div class="save-indicator" id="saveIndicator">💾 ...</div>
     <div class="year-picker">
@@ -7264,7 +7304,18 @@ document.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ const 
 })();
 </script>
 <script type="module">
-const el=id=>document.getElementById('cm'+id), msg=s=>el('Msg').textContent=s, status=s=>el('Status').textContent=s;
+const el=id=>document.getElementById('cm'+id),tr=(a,b)=>LANG==='ar'?a:b;
+const local=s=>{let parts=s.split(' · ');return parts.length===2?tr(...parts):s};
+let current='';
+const msg=s=>el('Msg').textContent=local(s),status=s=>{current=s;el('Status').textContent=local(s)};
+function translate(){
+ document.documentElement.dir=tr('rtl','ltr');document.documentElement.lang=LANG;
+ document.querySelectorAll('[data-cm]').forEach(n=>n.textContent=tr(...n.dataset.cm.split('|')));
+ status(current)
+}
+translate();
+el('Lang').onclick=()=>{LANG=tr('en','ar');localStorage.setItem('cm_lang',LANG);translate()};
+new MutationObserver(()=>{if(document.documentElement.lang!==LANG||el('Lang').textContent!==tr('EN','عربي'))translate()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 el('Form').onsubmit=e=>e.preventDefault();
 el('Reload').onclick=()=>location.reload();
 const base='https://www.gstatic.com/firebasejs/13.5.1/';
@@ -7275,14 +7326,58 @@ const auth=B.getAuth(app),db=F.getFirestore(app);
 await B.setPersistence(auth,B.browserSessionPersistence);
 const email=()=>el('Mail').value.trim(), pw=()=>el('Pass').value;
 const act=fn=>async e=>{e.preventDefault();try{await fn()}catch(err){msg(err.code+' — تحقق من البريد وكلمة المرور وإعدادات Firebase')}};
-el('Form').onsubmit=act(()=>B.signInWithEmailAndPassword(auth,email(),pw()));
-el('Join').onclick=act(async()=>{if(!el('Form').reportValidity())return;const c=await B.createUserWithEmailAndPassword(auth,email(),pw());await B.sendEmailVerification(c.user);msg('أرسلنا رابط التحقق. افتحه ثم اضغط تحديث. Verify email then reload.')});
+let deleting=false,removed=false,signup=false;
+function mode(){
+ el('Enter').dataset.cm=el('Title').dataset.cm=signup?'إنشاء حساب جديد|Create account':'تسجيل الدخول|Sign in';
+ el('Join').dataset.cm=signup?'لدي حساب بالفعل|Back to sign in':'إنشاء حساب جديد|Create an account';
+ el('Pass').autocomplete=signup?'new-password':'current-password';el('Forgot').hidden=signup;msg('');translate()
+}
+el('Join').onclick=()=>{signup=!signup;mode()};
+el('Form').onsubmit=act(async()=>{
+ if(!signup)return B.signInWithEmailAndPassword(auth,email(),pw());
+ const c=await B.createUserWithEmailAndPassword(auth,email(),pw());
+ await B.sendEmailVerification(c.user);msg('أرسلنا رابط التحقق. افتحه ثم اضغط تحديث · Verify email then reload')
+});
+const panel=el('Panel'), err=s=>el('Err').textContent=s;
+function danger(x){el('Menu').hidden=x;el('Danger').hidden=!x;el('Secret').value='';err('');if(x)el('Secret').focus()}
+el('Account').onclick=()=>{danger(false);panel.showModal()};
+el('Close').onclick=()=>panel.close();
+panel.onclose=()=>danger(false);
+panel.oncancel=e=>{if(deleting)e.preventDefault()};
+el('Cancel').onclick=()=>danger(false);
+el('Erase').onclick=()=>danger(true);
+el('Danger').onsubmit=async e=>{
+ e.preventDefault();
+ if(deleting)return;
+ if(pending()||remote||!navigator.onLine)return err(tr('أكمل المزامنة أولًا','Sync changes first'));
+ deleting=true;el('Confirm').disabled=el('Cancel').disabled=el('Close').disabled=true;
+ err(tr('جارٍ التحقق…','Verifying…'));
+ try{
+ const u=auth.currentUser;
+ await B.reauthenticateWithCredential(u,B.EmailAuthProvider.credential(u.email,el('Secret').value));
+ el('Secret').value='';
+ await u.getIdToken(true);
+ await F.runTransaction(db,async tx=>{
+ const snap=await tx.get(ref);
+ if((snap.data()?.rev??0)!==rev)throw Error('conflict');
+ if(snap.exists())tx.delete(ref)
+ });
+ removed=true;ready=false;
+ await B.deleteUser(u);location.reload()
+ }catch(ex){
+ el('Secret').value='';
+ err(removed?tr('حُذفت البيانات السحابية وبقي حساب الدخول. أعد محاولة الحذف.','Cloud data deleted. Account remains. Retry deletion.'):
+ ex.code==='permission-denied'?tr('تحقق من نشر قاعدة السماح بالحذف','Check Firestore delete rule'):
+ tr('تعذر الحذف. تحقق من كلمة المرور والاتصال. ','Deletion failed. Check password and connection. ')+(ex.code||ex.message));
+ if(removed){el('Cancel').onclick=()=>location.reload();el('Close').onclick=()=>location.reload();panel.oncancel=()=>location.reload()}
+ }finally{deleting=false;el('Confirm').disabled=el('Cancel').disabled=el('Close').disabled=false}
+};
 el('Forgot').onclick=act(async()=>{await B.sendPasswordResetEmail(auth,email());msg('راجع بريدك · Check your email')});
 el('Verify').onclick=act(async()=>{await B.sendEmailVerification(auth.currentUser);msg('راجع بريدك ثم اضغط تحديث · Verify then reload')});
-el('Password').onclick=async()=>{try{await B.sendPasswordResetEmail(auth,auth.currentUser.email);alert('راجع بريدك · Check your email')}catch(e){alert(e.code)}};
+el('Password').onclick=async()=>{try{await B.sendPasswordResetEmail(auth,auth.currentUser.email);alert(tr('راجع بريدك','Check your email'))}catch(e){alert(e.code)}};
 let uid,rev=0,ready=false,busy=false,queued=null,last,conflict=false,ref,remote;
 const pending=()=>busy||queued!==null||SAVE_PENDING;
-el('Out').onclick=el('Exit').onclick=async()=>{if(pending())return alert('توجد تعديلات غير متزامنة · Unsynced changes');await B.signOut(auth);location.reload()};
+el('Out').onclick=el('Exit').onclick=async()=>{if(pending())return alert(tr('توجد تعديلات غير متزامنة','Unsynced changes'));await B.signOut(auth);location.reload()};
 window.addEventListener('beforeunload',e=>{if(pending()){e.preventDefault();e.returnValue=''}});
 function draw(raw){
  ready=false; state=JSON.parse(cmInitial);load(raw);initIfEmpty();applyTheme();applyFontScale();applyLang();renderAll();updateRemindersBadge();
@@ -7312,15 +7407,15 @@ async function flush(){
  status(conflict?'تعارض · صدّر نسخة قبل إعادة التحميل / Conflict — export before reload':'لم تتم المزامنة · Unsynced '+(e.code||e.message));updateSaveIndicator('error')
  }
 }
-window.cmPush=data=>{if(!ready)return false;if(data===last&&!pending()){status("✓ متزامن · Synced");return true}if(data!==last||busy||queued!==null){queued=data;flush()}return true};
-el('Retry').onclick=()=>{if(conflict){if(confirm('هل صدّرت نسخة؟ ستفقد التغييرات غير المزامنة وتفتح نسخة السحابة. Discard local edits?')){queued=null;SAVE_PENDING=false;clearTimeout(SAVE_TIMER);location.reload()}return}if(remote)receive(remote);saveNow()};
+window.cmPush=data=>{if(!ready||deleting)return false;if(data===last&&!pending()){status("✓ متزامن · Synced");return true}if(data!==last||busy||queued!==null){queued=data;flush()}return true};
+el('Retry').onclick=()=>{panel.close();if(conflict){if(confirm('هل صدّرت نسخة؟ ستفقد التغييرات غير المزامنة وتفتح نسخة السحابة. Discard local edits?')){queued=null;SAVE_PENDING=false;clearTimeout(SAVE_TIMER);location.reload()}return}if(remote)receive(remote);saveNow()};
 window.addEventListener('online',flush);
 window.addEventListener('offline',()=>status('دون اتصال · Offline'));
 B.onAuthStateChanged(auth,async u=>{
- if(uid&&uid!==u?.uid){document.documentElement.classList.add('locked');location.reload();return}
+ if(uid&&uid!==u?.uid){panel.close();document.documentElement.classList.add('locked');location.reload();return}
  if(!u){msg('');return}
  uid=u.uid;el('Pass').value='';el('Exit').hidden=el('Reload').hidden=false;
- for(const x of el('Form').querySelectorAll('label,button:not([id]),#cmJoin,#cmForgot'))x.style.display='none';
+ el('Fields').hidden=true;el('Avatar').textContent=u.email.slice(0,1).toUpperCase();el('Title').dataset.cm=u.emailVerified?'حسابي|My account':'تأكيد البريد|Verify email';translate();
  if(!u.emailVerified){el('Verify').hidden=false;msg('افتح رابط التحقق في بريدك ثم اضغط تحديث · Verify email and reload');return}
  msg('جارٍ تحميل الحساب · Loading');el('User').textContent=u.email;
  ref=F.doc(db,'users',uid,'capital','main');
@@ -7332,7 +7427,8 @@ B.onAuthStateChanged(auth,async u=>{
  document.documentElement.classList.remove('locked');el('Gate').hidden=true;
  status('✓ متزامن · Synced');
  F.onSnapshot(ref,{includeMetadataChanges:true},s=>{
- if(s.metadata.hasPendingWrites)return;
+ if(s.metadata.hasPendingWrites||deleting||removed)return;
+ if(!s.exists()&&rev>0){ready=false;document.documentElement.classList.add('locked');B.signOut(auth);return}
  if(s.exists())receive(s.data());
  if(!pending()&&!remote)status(s.metadata.fromCache?'بانتظار الاتصال · Connecting':'✓ متزامن · Synced')
  },e=>status('توقف الاتصال · Reload '+e.code));
